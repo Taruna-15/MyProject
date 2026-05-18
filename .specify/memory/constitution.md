@@ -1,50 +1,71 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+Version change: UNSET -> 1.0.0
+Modified principles:
+- [PRINCIPLE_1_NAME] -> Spec-First
+- [PRINCIPLE_2_NAME] -> Standard Library Only
+- [PRINCIPLE_3_NAME] -> Simplicity
+- [PRINCIPLE_4_NAME] -> Incremental Delivery
+- [PRINCIPLE_5_NAME] -> Manual Testing Required
+Added principles:
+- Data Persistence (expenses.json behavior)
+- Validation (CLI boundary)
+Removed sections: None
+Templates requiring updates:
+- .specify/templates/spec-template.md: ⚠ pending (add explicit standard-library-only constraint)
+- .specify/templates/plan-template.md: ⚠ pending (include constitution gates & allowed modules)
+- .specify/templates/tasks-template.md: ⚠ pending (make manual testing checkpoints required)
+Follow-up TODOs:
+- TODO(RATIFICATION_DATE): set the ratification date when this constitution is ratified.
+-->
+
+# Personal Expense Tracker Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Spec-First
+All work for this assignment MUST begin with a written specification (`spec.md`). Specs must include prioritized user stories, acceptance criteria, and independent test descriptions. No implementation begins without an approved spec.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Standard Library Only
+Implementations MUST use only the Python Standard Library. Explicitly allowed modules for this project are: `json`, `argparse`, `datetime`, and `os`. Use of third-party packages or `pip` installations is prohibited.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Simplicity
+Prefer plain functions and dictionaries for data structures and behavior. Avoid classes unless a clear, justified need for object orientation exists (rare for this assignment).
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Incremental Delivery
+Deliver work in small, demonstrable increments. Each increment MUST be independently testable and provide a usable improvement over the previous state.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Manual Testing Required
+Every increment MUST include manual testing checkpoints described in the spec and plan. A human must verify the manual tests pass before marking an increment complete.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Data Persistence (expenses.json)
+Use a single JSON file named `expenses.json` as the authoritative data store. Behavior requirements:
+- If `expenses.json` is missing, the storage layer MUST auto-create a valid, empty JSON array file.
+- If `expenses.json` contains invalid JSON (corrupted), the program MUST fail fast with a clear error message and avoid silent data loss.
+- Expense records SHOULD include: `id` (integer), `amount` (number), `category` (string), `date` (ISO 8601 string), `description` (string, optional).
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Validation at the CLI boundary
+All input validation MUST occur at the CLI boundary (`main.py`). Reject invalid input early (for example: non-positive `--amount`, empty `--category`, improperly formatted dates). Validation errors MUST produce non-zero exit codes and human-readable error messages.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Constraints
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Technology constraints for this assignment:
+- Language: Python 3.9+.
+- Allowed modules: `json`, `argparse`, `datetime`, `os` only. No external dependencies.
+- Data storage: `expenses.json` in repository root (auto-created if missing).
+
+## Development Workflow
+
+- Project layout recommendation: `main.py` (CLI & validation) → `logic.py` (business logic) → `storage.py` (JSON read/write).
+- Follow the spec → plan → tasks → implement flow. Stop at manual-test checkpoints for human verification.
+- Commit frequently and keep each commit small and focused to a single increment.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Amendments to this constitution MUST be made via a documented pull request describing the change, rationale, and any migration steps. Amendments require review and approval by the project owner or instructor.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Versioning policy:
+- Initial adoption for assignment: `1.0.0`.
+- Follow semantic versioning for constitution changes: MAJOR for incompatible governance changes, MINOR for added principles/sections, PATCH for wording/typo fixes.
+
+**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): set when ratified | **Last Amended**: 2026-05-18
